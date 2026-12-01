@@ -1,25 +1,3 @@
-Betul, pada kode sebelumnya tombol hapus memang belum saya tambahkan (hanya ada tombol "Aktif/Nonaktif"). 
-
-Saya sudah menambahkan fitur **Hapus Akun** tersebut. Karena API Worker Anda sebelumnya belum memiliki endpoint untuk menghapus user, saya juga menambahkan endpoint `/api/users/delete` di file Worker.
-
-Berikut adalah perbaikan untuk **File Worker** dan **File Admin**. (File `index.html` tidak perlu diubah).
-
-### 1. Tambahkan Endpoint di Worker API (`worker.js`)
-Tambahkan kode di bawah ini **sebelum** baris `return jsonResponse({ ok: false, error: "Endpoint API tidak ditemukan" }, 404);`
-
-```javascript
-      // 10.b Hapus Akun
-      if (path === "/api/users/delete" && request.method === "POST") {
-        const { id } = await request.json();
-        await tursoQuery(env, [{ sql: "DELETE FROM users WHERE id = ?", args: [{ type: "text", value: id }] }]);
-        return jsonResponse({ ok: true });
-      }
-```
-
-### 2. Update File Admin (`admin.html`)
-Ganti seluruh isi file `admin.html` dengan kode di bawah ini. Saya sudah menambahkan tombol **Hapus (ikon tempat sampah)** di sebelah tombol Aktif/Nonaktif.
-
-```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -718,4 +696,3 @@ Ganti seluruh isi file `admin.html` dengan kode di bawah ini. Saya sudah menamba
   </script>
 </body>
 </html>
-```
